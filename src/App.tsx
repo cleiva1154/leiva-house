@@ -29,12 +29,20 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const captureView = () => {
+    const canvas = document.querySelector("canvas");
+    if (!canvas) return;
+    const request = canvas.requestPointerLock();
+    void Promise.resolve(request).catch(() => {});
+  };
+
   const selectRoom = (id: string) => {
     const next = ROOMS.find((item) => item.id === id);
     if (!next) return;
     setRoomId(id);
     setFloor(next.floor);
     setView("room");
+    captureView();
   };
 
   const showMain = () => {
@@ -55,9 +63,13 @@ export default function App() {
     if (view === "exterior") {
       setFloor(room.floor);
       setView("room");
+      captureView();
       return;
     }
-    setView(view === "room" ? "overview" : "room");
+    const next = view === "room" ? "overview" : "room";
+    setView(next);
+    if (next === "room") captureView();
+    else if (document.pointerLockElement) document.exitPointerLock();
   };
 
   const railRooms = ROOMS.filter((item) => item.floor === (floor === 1 ? 1 : 0));
@@ -183,7 +195,7 @@ export default function App() {
 
         <p className="hint">
           {view === "room"
-            ? "Drag to look · WASD to walk · Shift to move faster"
+            ? "Move the mouse to look · click once to capture · Esc returns the cursor · WASD to glide · Space up · Shift down · Ctrl faster"
             : "Drag to look around · scroll to zoom · click a room"}
         </p>
         {view === "room" && <div className="reticle" />}
