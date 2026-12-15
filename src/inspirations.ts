@@ -43,7 +43,7 @@ export const PALETTES: Record<InspirationId, Palette> = {
     name: "Rustic",
     epithet: "Hearth & oak",
     thesis:
-      "A Central Coast reading of the addition: limewashed plaster, white oak, and blackened steel, gathered around a stone hearth. The new upper floor looks back down into the family room instead of sealing it off.",
+      "A Central Coast reading of the addition: limewashed plaster, white oak, and blackened steel, gathered around a stone hearth on the porch wall. The bedroom wing rises a story above the hall; the family room and kitchen stay one story.",
     plaster: "#e4d8c4",
     plasterDeep: "#d3c4ab",
     floor: "#7b5436",
@@ -74,7 +74,7 @@ export const PALETTES: Record<InspirationId, Palette> = {
     notes: [
       "Limewashed plaster, no heavy texture",
       "White oak floors and rough-sawn beams",
-      "Fieldstone hearth on the west wall",
+      "Fieldstone hearth on the porch wall",
       "Blackened steel windows, aged brass lights",
     ],
     beams: true,
@@ -195,16 +195,16 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
   },
   family: {
     place:
-      "Family entertainment, the tall room on the west. Open to the first hallway and overlooked by the new landing.",
+      "Family entertainment, west of the kitchen along the porch. The hearth sits on that north wall, and the room opens south into the first hallway.",
     finish: {
       rustic:
-        "Fieldstone hearth, oak beams at the high ceiling, leather and linen pulled in close to the fire.",
+        "Fieldstone hearth on the porch wall, oak beams, leather and linen pulled in close to the fire.",
       pale: "Plaster hearth with a black steel opening. No beams. Bone linen seating.",
       clay: "Terracotta floor, a tiled firebox, and a deeper red rug under the same seating group.",
     },
   },
   foyer: {
-    place: "Stair hall off the porch. The run climbs along the bedroom wall to the upper floor.",
+    place: "Stair in the first hallway, just south of the family room. The run climbs to the bedroom wing above.",
     finish: {
       rustic: "Plaster, an oak tread, and a small console. Arrival, not a gallery.",
       pale: "The stair is oak with a black steel rail. Almost nothing else.",
@@ -212,7 +212,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   hall: {
-    place: "First hallway. A short link between the family room and the kitchen, matching the plan.",
+    place: "First hallway, running north–south between the master suite and bedroom 2, the bath, and the office.",
     finish: {
       rustic: "Same oak as the family room, so it feels like one floor, not a corridor.",
       pale: "Pale oak runner of floor, plaster walls, a single picture.",
@@ -220,9 +220,9 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   kitchen: {
-    place: "Kitchen on the southwest, open to dining. The work run sits on the west wall.",
+    place: "Kitchen east of the family room, on the porch wall. A work run on the east wall, and a table in the room.",
     finish: {
-      rustic: "Oak island, plaster hood, stone top. Stools along the long side.",
+      rustic: "Oak island, plaster hood, stone top. Stools along the island, table at the hall side.",
       pale: "Pale oak island, white plaster hood, a thin black steel shelf.",
       clay: "Olive cabinets, terracotta floor, and a ceramic pendant over the island.",
     },
@@ -236,8 +236,32 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
       clay: "Same table form, stained deeper, under a clay pendant.",
     },
   },
+  master: {
+    place: "Master bedroom on the first floor, west of the hallway, with closets toward the stair.",
+    finish: {
+      rustic: "Low oak bed, linen, plaster. The suite stays on this floor, as the plan draws it.",
+      pale: "Bone linen upholstery and a pale oak frame. Quiet, off the hall.",
+      clay: "Oak bed, a clay-colored quilt, plaster walls.",
+    },
+  },
+  "master-bath": {
+    place: "Master bath at the south end of the suite, past the bedroom.",
+    finish: {
+      rustic: "Wood vanity, a tub, black fittings. Behind the bedroom.",
+      pale: "A pale oak vanity and a blackened-steel mirror frame.",
+      clay: "Terracotta floor, olive vanity, warm plaster.",
+    },
+  },
+  office: {
+    place: "Computer and office area east of the hallway, between the kitchen and the hall bath.",
+    finish: {
+      rustic: "An oak desk and a tall cabinet. A work room, not a spare bedroom.",
+      pale: "Pale oak desk, plaster walls, almost nothing else.",
+      clay: "Oak desk, terracotta floor, a deeper cabinet.",
+    },
+  },
   bedroom: {
-    place: "Lower bedroom at the northeast corner, with the bath behind it.",
+    place: "Bedroom 2 at the southeast corner, past the hall bath.",
     finish: {
       rustic: "Low oak bed, linen, plaster. Quiet on purpose.",
       pale: "The bed is upholstered in bone linen. Black steel lamp, no heavy wood.",
@@ -245,7 +269,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   bath: {
-    place: "Bathroom behind the lower bedroom.",
+    place: "Hall bathroom between the office and bedroom 2.",
     finish: {
       rustic: "Wood vanity, black fittings, plaster. Kept small.",
       pale: "A pale oak vanity and a blackened-steel mirror frame.",
@@ -261,7 +285,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   landing: {
-    place: "Upper landing. The rail looks west into the tall family room.",
+    place: "Upper landing at the top of the stair, over the first hallway.",
     finish: {
       rustic: "Oak floor, a wood rail, and a bench so the overlook gets used.",
       pale: "Black steel rail, pale oak floor, one bench in linen.",
@@ -269,7 +293,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   primary: {
-    place: "Primary bedroom over the lower bedroom, northeast corner.",
+    place: "Upper room over the master suite. The plan’s primary suite is the first-floor master; this is the room above it.",
     finish: {
       rustic: "Low oak bed, linen drapery on the north windows, brass lights to read by.",
       pale: "Upholstered bed, sheer linen, black steel sconces.",
@@ -277,7 +301,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   "primary-bath": {
-    place: "Primary bath between the bedroom and the upper hall.",
+    place: "Bath above the master bath, at the south end of the upper floor.",
     finish: {
       rustic: "Wood vanity, a tub, stone-colored floor. Quiet, behind the bedroom.",
       pale: "Pale stone and a black steel frame on the mirror.",
@@ -285,7 +309,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   "upper-bedroom": {
-    place: "Upper bedroom over the dining side, off the upper hall.",
+    place: "Upper room over bedroom 2 and the office, east of the stair.",
     finish: {
       rustic: "Oak bed and a small desk at the rear window.",
       pale: "Linen bed, pale oak desk, black steel chair frame.",
@@ -293,7 +317,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   "upper-bath": {
-    place: "Shared bath on the upper hall, between the bedroom and the laundry.",
+    place: "Bath on the upper floor, above the hall bath.",
     finish: {
       rustic: "Same wood vanity and black fittings as downstairs.",
       pale: "Pale and spare, matching the primary bath at a smaller scale.",
@@ -301,7 +325,7 @@ const COPY: Record<string, { place: string; finish: Finish }> = {
     },
   },
   laundry: {
-    place: "Laundry where the upper plan shows it, off the hall beside the bath.",
+    place: "Laundry at the southeast corner of the upper floor.",
     finish: {
       rustic: "Oak shelves over the washer and dryer. Open, not a closet you hide.",
       pale: "White machines, a pale oak shelf, plaster walls.",

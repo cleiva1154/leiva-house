@@ -84,10 +84,9 @@ export function buildColliders(): Collider[] {
     addSpan(list, wall.x1, wall.z1, wall.x2, wall.z2, cursor, len, y0, y1, thick);
   }
 
-  list.push(box(37.4, 18, 1.75, 5.7, 0, UPPER_Y));
-  list.push(box(27.6, 6.25, 0.18, 5.85, UPPER_Y, UPPER_Y + 3.2));
-  list.push(box(37.4, 12.25, 2.3, 0.16, UPPER_Y, UPPER_Y + 3.2));
-  list.push(box(35.25, 18.1, 0.16, 5.9, UPPER_Y, UPPER_Y + 3.2));
+  list.push(box(17, 26.8, 1.6, 5.8, 0, UPPER_Y));
+  list.push(box(17, 32.7, 1.9, 0.12, UPPER_Y, UPPER_Y + 3.2));
+  list.push(box(18.7, 26.8, 0.12, 5.8, UPPER_Y, UPPER_Y + 3.2));
   return list;
 }
 

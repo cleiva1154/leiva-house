@@ -21,13 +21,17 @@ export function Furniture({
   const upper = view === "exterior" || floor !== 0;
   return (
     <group>
-      <FamilyRoom palette={palette} maps={maps} />
+      <group position={[21, 0, 0.35]} rotation={[0, -Math.PI / 2, 0]}>
+        <FamilyRoom palette={palette} maps={maps} view={view} />
+      </group>
       {main && <PorchFurniture palette={palette} maps={maps} />}
       {main && <Kitchen palette={palette} />}
       {main && <Dining palette={palette} />}
       {main && <LowerBedroom palette={palette} />}
       {main && <LowerBath palette={palette} />}
+      {main && <MasterBath palette={palette} />}
       {main && <RearBedroom palette={palette} />}
+      {main && <Office palette={palette} />}
       {main && <Foyer palette={palette} />}
       {upper && <Landing palette={palette} />}
       {upper && <PrimaryBedroom palette={palette} />}
@@ -87,13 +91,14 @@ function Box({
   );
 }
 
-function FamilyRoom({ palette, maps }: { palette: Palette; maps: Maps }) {
+function FamilyRoom({ palette, maps, view }: { palette: Palette; maps: Maps; view: ViewMode }) {
   return (
     <group>
       <Fireplace palette={palette} maps={maps} />
       {palette.beams &&
-        [4.2, 9.4, 14.6, 19.6].map((z) => (
-          <Box key={z} position={[14, 17.35, z]} size={[26.4, 0.72, 0.62]} color={palette.beam} roughness={0.86} />
+        view === "room" &&
+        [5, 10, 15].map((z) => (
+          <Box key={z} position={[9, 8.35, z]} size={[16, 0.48, 0.42]} color={palette.beam} roughness={0.86} />
         ))}
       <Rug x={5.2} z={5.2} w={14} d={13.6} y={0.02} color={palette.rug} />
       <Sofa position={[14.6, 0, 11.2]} rotationY={Math.PI / 2} palette={palette} maps={maps} />
@@ -102,16 +107,15 @@ function FamilyRoom({ palette, maps }: { palette: Palette; maps: Maps }) {
       <CoffeeTable position={[10.4, 0, 11.2]} palette={palette} />
       <Box position={[12.2, 0.7, 15.2]} size={[2.2, 0.7, 1.5]} color={palette.leather} map={maps.fabric} roughness={0.8} />
       <FloorLamp position={[18.2, 0, 7.4]} palette={palette} />
-      <Sideboard position={[23.2, 0, 21.2]} palette={palette} />
-      <Plant position={[24.2, 0, 2.2]} palette={palette} />
+      <Sideboard position={[15.2, 0, 3.2]} palette={palette} />
+      <Plant position={[6.2, 0, 19.2]} palette={palette} />
       {palette.curtain && (
         <>
-          <Curtain x={1.7} z={0.28} w={1.1} h={6.4} y={4.6} color={palette.fabric} axis="x" />
-          <Curtain x={9.2} z={0.28} w={1.1} h={6.4} y={4.6} color={palette.fabric} axis="x" />
-          <Curtain x={17.6} z={0.28} w={1.1} h={6.4} y={4.6} color={palette.fabric} axis="x" />
+          <Curtain x={0.4} z={3.2} w={1.4} h={6.2} y={4.5} color={palette.fabric} axis="z" />
+          <Curtain x={0.4} z={6.4} w={1.4} h={6.2} y={4.5} color={palette.fabric} axis="z" />
         </>
       )}
-      <Art position={[13.2, 5.1, 0.28]} size={[3.1, 4.1, 0.08]} palette={palette} maps={maps} />
+      <Art position={[8, 4.8, 20.4]} size={[2.6, 3.2, 0.08]} palette={palette} maps={maps} />
       <Pendant position={[12.4, 7.5, 11.4]} palette={palette} />
       <pointLight position={[4.2, 4.6, 11.2]} color="#ff8a45" intensity={palette.fireplace === "stone" ? 22 : 10} distance={12} decay={2} />
     </group>
@@ -256,30 +260,26 @@ function Sideboard({ position, palette }: { position: [number, number, number]; 
 function Kitchen({ palette }: { palette: Palette }) {
   return (
     <group>
-      <Box position={[1.35, 1.45, 35.2]} size={[2.1, 2.9, 9.2]} color={palette.cabinet} roughness={0.72} />
-      <Box position={[1.4, 3.02, 35.2]} size={[2.3, 0.12, 9.4]} color={palette.stone} roughness={0.4} />
-      <Box position={[0.35, 4.3, 34]} size={[0.08, 2.4, 3.2]} color={palette.fireplace === "tile" ? "#c4653e" : palette.stoneDeep} />
-      <Box position={[1.15, 5.5, 34]} size={[1.5, 2.6, 2.4]} color={palette.plasterDeep} roughness={0.9} />
-      <Box position={[1.2, 2.2, 34]} size={[1.5, 0.2, 2.2]} color="#1c1c1c" metalness={0.4} roughness={0.4} />
-      <Box position={[11.2, 1.45, 35]} size={[7.4, 2.9, 3.1]} color={palette.cabinet} />
-      <Box position={[11.2, 3.0, 35]} size={[7.7, 0.14, 3.35]} color={palette.stone} roughness={0.35} />
-      {[33.2, 35, 36.8].map((z) => (
-        <Stool key={z} position={[15.5, 0, z]} palette={palette} />
+      <Box position={[36.3, 1.45, 9]} size={[2.1, 2.9, 12]} color={palette.cabinet} roughness={0.72} />
+      <Box position={[36.25, 3.02, 9]} size={[2.3, 0.12, 12.2]} color={palette.stone} roughness={0.4} />
+      <Box position={[37.2, 4.3, 6.2]} size={[0.08, 2.4, 3.2]} color={palette.fireplace === "tile" ? "#c4653e" : palette.stoneDeep} />
+      <Box position={[36.4, 5.5, 6.2]} size={[1.5, 2.6, 2.4]} color={palette.plasterDeep} roughness={0.9} />
+      <Box position={[36.5, 2.2, 6.2]} size={[1.5, 0.2, 2.2]} color="#1c1c1c" metalness={0.4} roughness={0.4} />
+      <Box position={[29.2, 1.45, 11.5]} size={[6.2, 2.9, 2.6]} color={palette.cabinet} />
+      <Box position={[29.2, 3.0, 11.5]} size={[6.5, 0.14, 2.85]} color={palette.stone} roughness={0.35} />
+      {[10.2, 11.5, 12.8].map((z) => (
+        <Stool key={z} position={[26.4, 0, z]} palette={palette} />
       ))}
-      <mesh position={[10.2, 3.18, 34.3]} castShadow>
+      <mesh position={[28.2, 3.18, 11.2]} castShadow>
         <cylinderGeometry args={[0.32, 0.26, 0.14, 18]} />
         <meshStandardMaterial color={palette.accent} roughness={0.45} />
       </mesh>
-      <Box position={[12.4, 3.12, 35.8]} size={[1.15, 0.06, 0.72]} color={palette.wood} roughness={0.5} />
-      <mesh position={[8.6, 3.16, 34.6]} castShadow>
-        <sphereGeometry args={[0.16, 14, 10]} />
-        <meshStandardMaterial color="#c4653e" roughness={0.4} />
-      </mesh>
-      <Box position={[1.5, 6.2, 38.6]} size={[0.7, 0.12, 2.2]} color={palette.wood} />
-      <Box position={[1.5, 6.55, 38.2]} size={[0.45, 0.55, 0.45]} color={palette.white} />
-      <Box position={[1.5, 6.5, 39.2]} size={[0.4, 0.4, 0.4]} color={palette.accent} />
-      <Pendant position={[11.2, 6.4, 35]} palette={palette} />
-      <pointLight position={[11, 6.2, 35]} color="#ffe0b8" intensity={10} distance={10} decay={2} />
+      <Box position={[30.4, 3.12, 12.1]} size={[1.15, 0.06, 0.72]} color={palette.wood} roughness={0.5} />
+      <Box position={[36.2, 6.2, 14.2]} size={[0.7, 0.12, 2.2]} color={palette.wood} />
+      <Box position={[36.2, 6.55, 13.6]} size={[0.45, 0.55, 0.45]} color={palette.white} />
+      <Box position={[36.2, 6.5, 14.8]} size={[0.4, 0.4, 0.4]} color={palette.accent} />
+      <Pendant position={[29.2, 6.4, 11.5]} palette={palette} />
+      <pointLight position={[29, 6.2, 11.5]} color="#ffe0b8" intensity={10} distance={10} decay={2} />
     </group>
   );
 }
@@ -305,7 +305,7 @@ function Stool({ position, palette }: { position: [number, number, number]; pale
 
 function Dining({ palette }: { palette: Palette }) {
   return (
-    <group position={[33.2, 0, 35]}>
+    <group position={[32, 0, 17.2]}>
       <Rug x={-4.2} z={-2.6} w={8.4} d={5.2} y={0.02} color={palette.rug} />
       <Box position={[0, 2.5, 0]} size={[7.2, 0.16, 3.3]} color={palette.wood} roughness={0.55} />
       <Box position={[-3.2, 1.25, -1.2]} size={[0.22, 2.5, 0.22]} color={palette.woodDeep} />
@@ -392,11 +392,11 @@ function Nightstand({ position, palette }: { position: [number, number, number];
 function LowerBedroom({ palette }: { palette: Palette }) {
   return (
     <group>
-      <Rug x={44.2} z={1.2} w={10} d={12} y={0.02} color={palette.rug} />
-      <Bed position={[49, 0, 1.1]} palette={palette} />
-      <Nightstand position={[45.2, 0, 1.6]} palette={palette} />
-      <Nightstand position={[52.8, 0, 1.6]} palette={palette} />
-      <Box position={[56.4, 1.4, 8]} size={[1.3, 2.8, 3.4]} color={palette.woodDeep} />
+      <Rug x={24.2} z={37.2} w={12} d={8.5} y={0.02} color={palette.rug} />
+      <Bed position={[30.5, 0, 37.2]} palette={palette} />
+      <Nightstand position={[26.6, 0, 37.8]} palette={palette} />
+      <Nightstand position={[34.4, 0, 37.8]} palette={palette} />
+      <Box position={[36.4, 1.4, 43]} size={[1.2, 2.8, 2.6]} color={palette.woodDeep} />
     </group>
   );
 }
@@ -405,16 +405,16 @@ function PrimaryBedroom({ palette }: { palette: Palette }) {
   const y = UPPER_Y;
   return (
     <group>
-      <Rug x={44.2} z={1.2} w={10} d={12} y={y + 0.02} color={palette.rug} />
+      <Rug x={1.4} z={23} w={11} d={10} y={y + 0.02} color={palette.rug} />
       <group position={[0, y, 0]}>
-        <Bed position={[49, 0, 1.1]} palette={palette} quilt={palette.id === "rustic" ? "#efe3d0" : undefined} />
-        <Nightstand position={[45.2, 0, 1.6]} palette={palette} />
-        <Nightstand position={[52.8, 0, 1.6]} palette={palette} />
+        <Bed position={[7, 0, 23.2]} palette={palette} quilt={palette.id === "rustic" ? "#efe3d0" : undefined} />
+        <Nightstand position={[3.4, 0, 23.8]} palette={palette} />
+        <Nightstand position={[10.6, 0, 23.8]} palette={palette} />
       </group>
       {palette.curtain && (
         <>
-          <Curtain x={43.6} z={0.25} w={0.7} h={6.2} y={y + 4.8} color={palette.fabric} axis="x" />
-          <Curtain x={54.4} z={0.25} w={0.7} h={6.2} y={y + 4.8} color={palette.fabric} axis="x" />
+          <Curtain x={0.35} z={26} w={1.2} h={6.2} y={y + 4.8} color={palette.fabric} axis="z" />
+          <Curtain x={0.35} z={30} w={1.2} h={6.2} y={y + 4.8} color={palette.fabric} axis="z" />
         </>
       )}
     </group>
@@ -438,16 +438,20 @@ function Bath({ origin, palette }: { origin: [number, number, number]; palette: 
 }
 
 function LowerBath({ palette }: { palette: Palette }) {
-  return <Bath origin={[40.4, 0, 18.2]} palette={palette} />;
+  return <Bath origin={[24.6, 0, 29.2]} palette={palette} />;
+}
+
+function MasterBath({ palette }: { palette: Palette }) {
+  return <Bath origin={[1.2, 0, 37.4]} palette={palette} />;
 }
 
 function PrimaryBath({ palette }: { palette: Palette }) {
-  return <Bath origin={[40.4, UPPER_Y, 16.3]} palette={palette} />;
+  return <Bath origin={[1.2, UPPER_Y, 37.4]} palette={palette} />;
 }
 
 function UpperBath({ palette }: { palette: Palette }) {
   return (
-    <group position={[44.3, UPPER_Y, 29.4]}>
+    <group position={[24.2, UPPER_Y, 37.6]}>
       <Box position={[1.6, 1.15, 1.2]} size={[2.6, 2.3, 1.5]} color={palette.cabinet} />
       <Box position={[1.6, 2.36, 1.2]} size={[2.8, 0.1, 1.65]} color={palette.stone} />
       <Box position={[1.6, 3.4, 0.3]} size={[1.8, 1.4, 0.05]} color="#d5ddd8" metalness={0.8} roughness={0.1} />
@@ -459,9 +463,10 @@ function UpperBath({ palette }: { palette: Palette }) {
 function RearBedroom({ palette }: { palette: Palette }) {
   return (
     <group>
-      <Rug x={44} z={26.5} w={10} d={9} y={0.02} color={palette.rug} />
-      <Bed position={[49.5, 0, 26.2]} palette={palette} quilt={palette.fabric} />
-      <Nightstand position={[46, 0, 26.7]} palette={palette} />
+      <Rug x={1.2} z={21.6} w={12} d={12} y={0.02} color={palette.rug} />
+      <Bed position={[7.2, 0, 22]} palette={palette} quilt={palette.fabric} />
+      <Nightstand position={[3.4, 0, 22.6]} palette={palette} />
+      <Nightstand position={[11, 0, 22.6]} palette={palette} />
     </group>
   );
 }
@@ -469,17 +474,17 @@ function RearBedroom({ palette }: { palette: Palette }) {
 function UpperBedroom({ palette }: { palette: Palette }) {
   return (
     <group position={[0, UPPER_Y, 0]}>
-      <Rug x={30} z={30.4} w={10} d={8} y={0.02} color={palette.rug} />
-      <Bed position={[35.5, 0, 30.2]} palette={palette} />
-      <Box position={[31.2, 1.3, 38.4]} size={[3.2, 2.5, 1.3]} color={palette.wood} />
-      <Box position={[32.2, 2.7, 38.2]} size={[0.3, 0.5, 0.3]} color={palette.brass} metalness={0.6} />
+      <Rug x={24.2} z={23} w={11} d={9} y={0.02} color={palette.rug} />
+      <Bed position={[30, 0, 23.2]} palette={palette} />
+      <Box position={[35.2, 1.3, 33.4]} size={[2.4, 2.5, 1.2]} color={palette.wood} />
+      <Box position={[35.6, 2.7, 33.2]} size={[0.3, 0.5, 0.3]} color={palette.brass} metalness={0.6} />
     </group>
   );
 }
 
 function Laundry({ palette }: { palette: Palette }) {
   return (
-    <group position={[52.3, UPPER_Y, 31]}>
+    <group position={[32.2, UPPER_Y, 39]}>
       <Box position={[1.4, 1.7, 0.8]} size={[2.2, 3.2, 2.2]} color={palette.white} roughness={0.45} />
       <Box position={[3.7, 1.7, 0.8]} size={[2.2, 3.2, 2.2]} color={palette.white} roughness={0.45} />
       <Box position={[2.55, 3.45, 0.7]} size={[5, 0.16, 2.3]} color={palette.stone} />
@@ -490,9 +495,22 @@ function Laundry({ palette }: { palette: Palette }) {
   );
 }
 
+function Office({ palette }: { palette: Palette }) {
+  return (
+    <group>
+      <Box position={[31.5, 1.22, 22.2]} size={[5.2, 0.14, 2.2]} color={palette.wood} roughness={0.55} />
+      <Box position={[29.4, 0.6, 21.3]} size={[0.14, 1.2, 0.14]} color={palette.woodDeep} />
+      <Box position={[33.6, 0.6, 21.3]} size={[0.14, 1.2, 0.14]} color={palette.woodDeep} />
+      <Box position={[29.4, 0.6, 23.1]} size={[0.14, 1.2, 0.14]} color={palette.woodDeep} />
+      <Box position={[33.6, 0.6, 23.1]} size={[0.14, 1.2, 0.14]} color={palette.woodDeep} />
+      <Box position={[35.8, 1.35, 25.4]} size={[1.5, 2.6, 2.4]} color={palette.woodDeep} />
+    </group>
+  );
+}
+
 function Foyer({ palette }: { palette: Palette }) {
   return (
-    <group position={[30.2, 0, 1.3]}>
+    <group position={[16.6, 0, 4.2]}>
       <Box position={[0, 1.25, 0]} size={[3.4, 2.4, 1.15]} color={palette.woodDeep} />
       <Box position={[0, 2.5, 0]} size={[3.6, 0.12, 1.3]} color={palette.wood} />
       <Box position={[0, 3.15, 0.05]} size={[1.6, 1.1, 0.08]} color={palette.accent} />
@@ -503,7 +521,7 @@ function Foyer({ palette }: { palette: Palette }) {
 
 function Landing({ palette }: { palette: Palette }) {
   return (
-    <group position={[30.2, UPPER_Y, 6]}>
+    <group position={[16.8, UPPER_Y, 34.2]}>
       <Box position={[0, 1.15, 0]} size={[3.6, 1.5, 1.3]} color={palette.id === "pale" ? palette.fabric : palette.woodDeep} />
       <Box position={[0, 2.05, 0]} size={[3.7, 0.2, 1.4]} color={palette.leather} />
       <Box position={[1.5, 1.15, 1.1]} size={[0.45, 0.7, 0.45]} color={palette.accent} />
@@ -514,14 +532,14 @@ function Landing({ palette }: { palette: Palette }) {
 function PorchFurniture({ palette, maps }: { palette: Palette; maps: Maps }) {
   return (
     <group>
-      <Chair position={[24.5, 0, -4.2]} rotationY={0.4} palette={palette} maps={maps} />
-      <Chair position={[35.5, 0, -4.4]} rotationY={-0.5} palette={palette} maps={maps} />
-      <Box position={[30, 1.15, -4.6]} size={[1.6, 0.12, 1.6]} color={palette.wood} />
-      <Box position={[29.2, 0.58, -3.9]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
-      <Box position={[30.8, 0.58, -3.9]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
-      <Box position={[29.2, 0.58, -5.3]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
-      <Box position={[30.8, 0.58, -5.3]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
-      {palette.id === "clay" && <Plant position={[18.8, 0, -2.2]} palette={palette} />}
+      <Chair position={[12, 0, -4.2]} rotationY={0.35} palette={palette} maps={maps} />
+      <Chair position={[24, 0, -4.3]} rotationY={-0.4} palette={palette} maps={maps} />
+      <Box position={[18, 1.15, -4.5]} size={[1.6, 0.12, 1.6]} color={palette.wood} />
+      <Box position={[17.2, 0.58, -3.8]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
+      <Box position={[18.8, 0.58, -3.8]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
+      <Box position={[17.2, 0.58, -5.2]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
+      <Box position={[18.8, 0.58, -5.2]} size={[0.12, 1.16, 0.12]} color={palette.woodDeep} />
+      {palette.id === "clay" && <Plant position={[8, 0, -2.4]} palette={palette} />}
     </group>
   );
 }

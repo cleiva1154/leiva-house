@@ -266,8 +266,8 @@ function OpeningMesh({
 function Bulkhead({ palette, mode }: { palette: Palette; mode: Mode }) {
   if (mode.floor === 1 && mode.view !== "exterior") return null;
   return (
-    <mesh position={[14, 8.35, 24]} castShadow receiveShadow>
-      <boxGeometry args={[28, 1.5, 0.55]} />
+    <mesh position={[11, 8.45, 20]} castShadow receiveShadow>
+      <boxGeometry args={[22, 0.5, 0.36]} />
       <meshStandardMaterial color={palette.beams ? palette.beam : palette.plasterDeep} roughness={0.8} />
     </mesh>
   );
@@ -278,9 +278,8 @@ function LoftRail({ palette }: { palette: Palette }) {
   const color = wood ? palette.woodDeep : palette.metal;
   return (
     <group>
-      <Rail x1={27.6} z1={0.4} x2={27.6} z2={12.1} y={UPPER_Y} color={color} metal={!wood} />
-      <Rail x1={35.2} z1={12.2} x2={39.6} z2={12.2} y={UPPER_Y} color={color} metal={!wood} />
-      <Rail x1={35.2} z1={12.2} x2={35.2} z2={24} y={UPPER_Y} color={color} metal={!wood} />
+      <Rail x1={15.2} z1={32.6} x2={18.8} z2={32.6} y={UPPER_Y} color={color} metal={!wood} />
+      <Rail x1={18.8} z1={21} x2={18.8} z2={32.6} y={UPPER_Y} color={color} metal={!wood} />
     </group>
   );
 }
@@ -330,7 +329,7 @@ function Rail({
 
 function Porch({ palette, maps }: { palette: Palette; maps: Maps }) {
   const postColor = palette.posts === "steel" ? palette.metal : palette.woodDeep;
-  const xs = [18, 24.5, 31, 37.5, 43];
+  const xs = [6, 12.5, 19, 25.5, 32];
   return (
     <group>
       {xs.map((x) =>
@@ -350,12 +349,12 @@ function Porch({ palette, maps }: { palette: Palette; maps: Maps }) {
           </mesh>
         ),
       )}
-      <mesh position={[30.5, 8.35, -6.9]} castShadow>
+      <mesh position={[19, 8.35, -6.9]} castShadow>
         <boxGeometry args={[28.4, 0.48, 0.5]} />
         <meshStandardMaterial color={palette.posts === "steel" ? palette.metal : palette.woodDeep} roughness={0.6} />
       </mesh>
-      <mesh position={[30.5, 8.55, -0.15]} castShadow>
-        <boxGeometry args={[28.4, 0.42, 0.4]} />
+      <mesh position={[19, 8.55, -0.15]} castShadow>
+        <boxGeometry args={[32, 0.42, 0.4]} />
         <meshStandardMaterial color={palette.woodDeep} roughness={0.7} />
       </mesh>
       <PorchRoof palette={palette} maps={maps} />
@@ -364,7 +363,7 @@ function Porch({ palette, maps }: { palette: Palette; maps: Maps }) {
 }
 
 function PorchRoof({ palette, maps }: { palette: Palette; maps: Maps }) {
-  const geometry = useMemo(() => roofSlab(15.2, 44.8, 0.15, -8.15, 8.85, 7.55), []);
+  const geometry = useMemo(() => roofSlab(2.4, 35.6, 0.15, -8.15, 8.85, 7.55), []);
   const map = useMemo(() => repeatMap(maps.shingle, 4, 2), [maps.shingle]);
   return (
     <mesh geometry={geometry} castShadow receiveShadow>
@@ -379,9 +378,9 @@ function Stair({ palette, showUpper }: { palette: Palette; showUpper: boolean })
   const rise = UPPER_Y / risers;
   const run = 11.6;
   const tread = run / treads;
-  const z0 = 12.2;
-  const x = 37.4;
-  const width = 3.5;
+  const z0 = 21;
+  const x = 17;
+  const width = 3.2;
   const railColor = palette.posts === "steel" ? palette.metal : palette.woodDeep;
   return (
     <group>
@@ -468,28 +467,34 @@ function Ceilings({
   const familyMap = useMemo(() => repeatMap(maps.grain, 4, 5), [maps.grain]);
   return (
     <group>
-      <mesh position={[14, UPPER_CEIL - 0.06, 12]} receiveShadow>
-        <boxGeometry args={[28, 0.1, 24]} />
+      <mesh position={[11, MAIN_H - 0.05, 10]} receiveShadow>
+        <boxGeometry args={[22, 0.08, 20]} />
         <meshStandardMaterial
           map={palette.woodCeiling ? familyMap : undefined}
           color={palette.woodCeiling ? palette.ceiling : palette.plaster}
           roughness={0.9}
         />
       </mesh>
+      <mesh position={[30, MAIN_H - 0.05, 10]} receiveShadow>
+        <boxGeometry args={[16, 0.08, 20]} />
+        <meshStandardMaterial color={palette.plaster} roughness={0.95} />
+      </mesh>
       {!showUpper && (
-        <mesh position={[34, MAIN_H - 0.05, 8]} receiveShadow>
-          <boxGeometry args={[24, 0.08, 16]} />
-          <meshStandardMaterial color={palette.plaster} roughness={0.95} />
-        </mesh>
+        <>
+          <mesh position={[7.5, MAIN_H - 0.05, 34]} receiveShadow>
+            <boxGeometry args={[15, 0.08, 28]} />
+            <meshStandardMaterial color={palette.plaster} roughness={0.95} />
+          </mesh>
+          <mesh position={[19, MAIN_H - 0.05, 34]} receiveShadow>
+            <boxGeometry args={[8, 0.08, 28]} />
+            <meshStandardMaterial color={palette.plaster} roughness={0.95} />
+          </mesh>
+          <mesh position={[30.5, MAIN_H - 0.05, 34]} receiveShadow>
+            <boxGeometry args={[15, 0.08, 28]} />
+            <meshStandardMaterial color={palette.plaster} roughness={0.95} />
+          </mesh>
+        </>
       )}
-      <mesh position={[20, MAIN_H - 0.05, 35]} receiveShadow>
-        <boxGeometry args={[40, 0.08, 12]} />
-        <meshStandardMaterial color={palette.plaster} roughness={0.95} />
-      </mesh>
-      <mesh position={[21, MAIN_H - 0.05, 26.5]} receiveShadow>
-        <boxGeometry args={[42, 0.08, 5]} />
-        <meshStandardMaterial color={palette.plaster} roughness={0.95} />
-      </mesh>
     </group>
   );
 }
@@ -520,19 +525,10 @@ function buildRoof() {
     for (const corner of corners) positions.push(corner[0], corner[1], corner[2]);
     indices.push(start, start + 1, start + 2, start, start + 2, start + 3);
   };
+  const frontRidge = MAIN_H + 4.4;
   const ridge = UPPER_CEIL + 5.2;
-  thickGable(add, -1.15, 30.4, -1.3, 25.4, UPPER_CEIL, ridge, 0.26);
-  thickGable(add, 27.2, 59.4, -1.3, 42.7, UPPER_CEIL, ridge, 0.26);
-  thickQuad(
-    add,
-    [
-      [-1.1, MAIN_H + 0.15, 24.5],
-      [28.8, MAIN_H + 0.15, 24.5],
-      [28.8, MAIN_H - 0.4, 42.7],
-      [-1.1, MAIN_H - 0.4, 42.7],
-    ],
-    0.2,
-  );
+  thickGable(add, -0.8, 38.8, -0.8, 20.6, MAIN_H, frontRidge, 0.26);
+  thickGable(add, -0.8, 38.8, 19.6, 48.8, UPPER_CEIL, ridge, 0.26);
   geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geo.setIndex(indices);
   geo.computeVertexNormals();
@@ -548,11 +544,12 @@ function buildGables() {
     for (const p of [a, b, c]) positions.push(p[0], p[1], p[2]);
     indices.push(start, start + 1, start + 2);
   };
+  const frontRidge = MAIN_H + 4.4;
   const ridge = UPPER_CEIL + 5.2;
-  addTri([-1.1, UPPER_CEIL, -1.25], [30.35, UPPER_CEIL, -1.25], [14.6, ridge, -1.25]);
-  addTri([30.35, UPPER_CEIL, 25.35], [-1.1, UPPER_CEIL, 25.35], [14.6, ridge, 25.35]);
-  addTri([27.25, UPPER_CEIL, -1.25], [59.35, UPPER_CEIL, -1.25], [43.3, ridge, -1.25]);
-  addTri([59.35, UPPER_CEIL, 42.65], [27.25, UPPER_CEIL, 42.65], [43.3, ridge, 42.65]);
+  addTri([-0.75, MAIN_H, -0.75], [38.75, MAIN_H, -0.75], [19, frontRidge, -0.75]);
+  addTri([38.75, MAIN_H, 20.55], [-0.75, MAIN_H, 20.55], [19, frontRidge, 20.55]);
+  addTri([-0.75, UPPER_CEIL, 19.65], [38.75, UPPER_CEIL, 19.65], [19, ridge, 19.65]);
+  addTri([38.75, UPPER_CEIL, 48.75], [-0.75, UPPER_CEIL, 48.75], [19, ridge, 48.75]);
   geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geo.setIndex(indices);
   geo.computeVertexNormals();
